@@ -36,32 +36,57 @@ Naver Chzzk 플랫폼의 라이브 방송을 자동으로 감지·녹화하고, 
 
 ```
 /
-├── cmd/server/main.go           # 진입점
-├── scripts/generate_key.sh      # AES-256 키 생성 스크립트
-├── internal/
-│   ├── api/                     # handlers.go (라우트+핸들러), hub.go (SSE)
-│   ├── config/                  # keys.go, crypto.go, config.go
-│   ├── db/db.go                 # GORM + SQLite
-│   ├── models/models.go         # Streamer, AppConfig, History, StreamerLog
-│   ├── provider/                # provider.go(인터페이스), registry.go
-│   │   ├── chzzk/               # chzzk.go(Provider 구현) + client.go(API 클라이언트)
-│   │   ├── twitch/              # twitch.go
-│   │   ├── youtube/             # youtube.go
-│   │   └── sample/              # sample.go (레퍼런스 구현)
-│   ├── recorder/                # streamlink.go, types.go
-│   └── service/                 # scheduler.go, logger.go, metrics.go, retention.go
-├── frontend/                    # React (Vite + Tailwind 4 + Bun)
-│   ├── dist/                    # 빌드 산출물
-│   └── src/                     # 소스 코드
-├── backend/
+├── backend/                     # Go (Fiber + GORM + SQLite)
 │   ├── cmd/server/main.go       # 진입점
 │   ├── internal/
-│   │   ├── api/                 # handlers.go, static_dev.go, static_prod.go
-│   │   ├── config/              # keys.go, crypto.go
-│   │   ├── ...
-│   └── .air.toml                # 백엔드 라이브 리로딩 설정
-└── data/                        # SQLite DB + 녹화 파일 (런타임 생성)
+│   │   ├── api/                 # 라우팅, 핸들러, SSE Hub, 정적 파일 서빙
+│   │   ├── config/              # AppConfig KV, 암복호화
+│   │   ├── db/                  # DB 초기화
+│   │   ├── models/              # GORM 모델 (Streamer, AppConfig 등)
+│   │   ├── provider/            # 플랫폼별 API 연동 (Chzzk 등)
+│   │   ├── recorder/            # Streamlink 생명주기 관리
+│   │   └── service/             # 스케줄러, 메트릭, 로그 리텐션
+│   ├── scripts/generate_key.sh  # AES-256 키 생성 스크립트
+│   └── .air.toml                # 라이브 리로딩 설정
+├── frontend/                    # React (Vite + Tailwind 4 + Bun)
+│   ├── dist/                    # 빌드 산출물 (Backend에 의해 서빙됨)
+│   └── src/                     # 소스 코드 (React 컴포넌트, 서비스, 훅)
+├── data/                        # SQLite DB + 녹화 파일 (런타임 생성)
+└── Justfile                     # 통합 빌드/실행 환경 구성
 ```
+
+---
+
+### 1.4 빌드 및 실행 (Justfile Workflow)
+
+> **규칙: 플랫폼 종속적인 shell 스크립트나 Makefile 대신 `Justfile`을 사용하여 크로스플랫폼 빌드와 실행을 보장한다.**
+
+- **`just run`**: 백엔드(Air)와 프론트엔드(Vite) 개발 서버를 동시 실행.
+- **`just build`**: 프론트엔드를 빌드하여 `frontend/dist`에 에셋을 생성하고, 백엔드를 `release` 태그와 함께 빌드 (프론트엔드 정적 파일이 Go 바이너리에 임베디드 됨).
+- 세부 작업별 커맨드: `just run backend`, `just run frontend`, `just build backend`, `just build frontend`.
+
+---
+
+### 1.5 컴포넌트 원자화 규칙 (Separation of Concerns)
+
+- **UI와 비즈니스(데이터) 로직 분리**: 순수 UI 컴포넌트(Presentational)는 데이터 페칭, 상태 저장 등 비즈니스 로직을 포함하지 않으며 오직 Props로만 렌더링 방식 결정.
+- **Hook을 통한 제어**: 상태 관리와 API 호출 로직은 Custom Hook 또는 Container/Service 컴포넌트 위치로 분리하여 뷰 로직의 복잡도 최소화.
+- **재사용성을 위한 모듈화**: 버튼, 모달, 입력폼 같은 공통 요소는 `src/components/common`에 두며 외부 문맥을 알지 못하게 작성.
+
+---
+
+### 1.6 정적 vs 동적 리소스 규칙
+
+> **정적 리소스와 생성된(동적) 리소스를 명확히 구분한다.**
+- **`frontend/public/` (Static Assets)**: 로고(`recorbit.svg`), 커스텀 배너 등 빌드 시점에 포함되며 변경되지 않는 파일.
+- **`data/` (Generated Assets)**: 애플리케이션 실행 중 생성되는 DB 파일, 다운로드된 스트리머 프로필 이미지 등은 절대 소스코드 트리에 저장되지 않고 런타임용 외부 스토리지 디렉토리로 취급.
+
+---
+
+### 1.7 Backend-Driven UI (config_schema) 규칙
+
+- **Settings UI의 자동화**: 각 플랫폼별 설정 요소는 프론트엔드에 하드코딩하지 않고 Backend에서 내려주는 Markdown 기반 `config_schema`와 헬프 텍스트를 파싱하여 동적으로 생성(`PlatformConfigCard`, `PlatformAccordionList`).
+- 이를 통해 새로운 플랫폼(Provider)이 추가되어도 프론트엔드의 재배포 없이 설정 화면 UI가 자동으로 구성.
 
 ---
 

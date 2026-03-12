@@ -21,7 +21,7 @@ func (p *TwitchProvider) GetName() string {
 func (p *TwitchProvider) GetMetadata() provider.ProviderMetadata {
 	return provider.ProviderMetadata{
 		ID:               "twitch",
-		Name:             provider.LocalizedText{"en": "Twitch", "ko": "트위치"},
+		Name:             provider.LocalizedText{"en": "Twitch (Planned)", "ko": "트위치 (준비 중)"},
 		InputPlaceholder: provider.LocalizedText{"en": "Channel Name (e.g. pokimane)", "ko": "채널명 (예: pokimane)"},
 	}
 }

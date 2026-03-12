@@ -21,7 +21,7 @@ func (p *YouTubeProvider) GetName() string {
 func (p *YouTubeProvider) GetMetadata() provider.ProviderMetadata {
 	return provider.ProviderMetadata{
 		ID:               "youtube",
-		Name:             provider.LocalizedText{"en": "YouTube", "ko": "유튜브"},
+		Name:             provider.LocalizedText{"en": "YouTube (Planned)", "ko": "유튜브 (준비 중)"},
 		InputPlaceholder: provider.LocalizedText{"en": "Channel Handle (e.g. @channel)", "ko": "채널 핸들 (예: @channel) 또는 UC... ID"},
 	}
 }

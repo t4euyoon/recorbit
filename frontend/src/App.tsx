@@ -18,6 +18,8 @@ import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { useSSE } from './hooks/useSSE';
 
+
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
@@ -58,9 +60,9 @@ function MainLayout() {
         <div className="max-w-7xl mx-auto flex items-center">
 
           {/* Left: Branding & Status */}
-          <div className="flex-1 flex justify-start items-center gap-2.5">
-            <div className="bg-chzzk p-1.5 rounded-lg shadow-lg shadow-chzzk/20 shrink-0">
-              <Video className="w-6 h-6 text-black" />
+          <div className="flex-1 flex justify-start items-center gap-3">
+            <div className="bg-zinc-900/50 p-1 rounded-xl shadow-lg shadow-chzzk/5 shrink-0">
+              <img src="/recorbit.svg" alt="Recorbit" className="w-10 h-10 drop-shadow-[0_0_8px_rgba(0,255,163,0.2)]" />
             </div>
             <div>
               <h1 className="text-xl font-bold text-white tracking-tight leading-none mb-1">Recorbit</h1>

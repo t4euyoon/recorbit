@@ -140,7 +140,11 @@
         "username_placeholder": "Enter your username",
         "password": "Password",
         "sign_in": "Sign In",
-        "protected_info": "Protected by JWT Authentication • Built with Fiber & React"
+        "protected_info": "Protected by JWT Authentication • Built with Fiber & React",
+        "error_401": "Invalid username or password.",
+        "error_403": "Permission denied.",
+        "error_500": "Internal server error. Please try again later.",
+        "error_unknown": "An unknown error occurred. Please contact the administrator."
     },
     "footer": {
         "copyright": "© 2025 Recorbit • Automatic Recording System"

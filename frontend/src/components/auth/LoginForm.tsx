@@ -16,16 +16,16 @@ export function LoginForm() {
         const status = err.response?.status;
         switch (status) {
             case 401:
-                return "아이디 또는 비밀번호가 일치하지 않습니다.";
+                return t('login.error_401', "Invalid username or password.");
             case 403:
-                return "접근 권한이 없습니다.";
+                return t('login.error_403', "Permission denied.");
             case 500:
-                return "서버 오류가 발생했습니다. 잠시 후 다시 시도해주세요.";
+                return t('login.error_500', "Internal server error. Please try again later.");
             default:
                 if (err.response?.data?.error) {
                     return err.response.data.error;
                 }
-                return "알 수 없는 오류가 발생했습니다. 관리자에게 문의하세요.";
+                return t('login.error_unknown', "An unknown error occurred. Please contact the administrator.");
         }
     };
 
@@ -46,8 +46,6 @@ export function LoginForm() {
 
     return (
         <div className="bg-zinc-900/50 border border-zinc-800 p-8 rounded-3xl backdrop-blur-xl shadow-2xl shadow-black/50">
-            <h2 className="text-xl font-bold text-white mb-2">{t('login.welcome', 'Welcome Back')}</h2>
-            <p className="text-zinc-500 text-sm mb-8">{t('login.enter_credentials', 'Please enter your admin credentials.')}</p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="space-y-2">

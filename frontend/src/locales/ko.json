@@ -140,7 +140,11 @@
         "username_placeholder": "사용자 이름을 입력하세요",
         "password": "비밀번호",
         "sign_in": "로그인",
-        "protected_info": "JWT 인증으로 보호됨 • Fiber 및 React로 구축됨"
+        "protected_info": "JWT 인증으로 보호됨 • Fiber 및 React로 구축됨",
+        "error_401": "아이디 또는 비밀번호가 일치하지 않습니다.",
+        "error_403": "접근 권한이 없습니다.",
+        "error_500": "서버 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+        "error_unknown": "알 수 없는 오류가 발생했습니다. 관리자에게 문의하세요."
     },
     "footer": {
         "copyright": "© 2025 Recorbit • 자동 녹화 시스템"
