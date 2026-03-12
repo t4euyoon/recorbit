@@ -1,0 +1,16 @@
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+
+# IDE
+.vscode/
+
+# Build artifacts
+web/dist/
+frontend/dist/
+backend/internal/api/dist/
+backend/tmp/
+backend/release/
+data/

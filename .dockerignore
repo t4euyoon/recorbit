@@ -1,0 +1,8 @@
+.env
+web/node_modules
+web/dist
+main
+manager
+server
+tmp_manager
+data/

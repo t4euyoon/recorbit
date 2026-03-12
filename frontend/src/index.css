@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-chzzk: #00ffa3;
+  --color-chzzk-dark: #00cc82;
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable both-edges;
+  }
+
+  body {
+    @apply bg-zinc-950 text-zinc-50 min-h-screen font-sans antialiased;
+  }
+
+  /* Native Webkit Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+  }
+
+  /* Remove default arrows for Chrome, Safari, Edge, and Firefox */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+  }
+  input[type=number] {
+    -moz-appearance: textfield;
+  }
+}
