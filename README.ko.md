@@ -4,6 +4,10 @@
   <img src="./frontend/public/recorbit.svg" alt="Recorbit Logo" width="150" />
 </p>
 
+<p align="center">
+  <a href="README.md">English</a> | <a href="README.ko.md">한국어</a>
+</p>
+
 **Recorbit**은 백엔드 주도(Backend-Driven UI) 아키텍처 기반의 자동 스트리머 녹화 매니저입니다. 강력한 안정성을 위해 설계되었으며, 다중 플랫폼의 라이브 방송을 자동으로 감지하여 Streamlink를 통해 녹화합니다.
 
 ## 🚀 주요 기능

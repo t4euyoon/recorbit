@@ -4,6 +4,10 @@
   <img src="./frontend/public/recorbit.svg" alt="Recorbit Logo" width="150" />
 </p>
 
+<p align="center">
+  <a href="README.md">English</a> | <a href="README.ko.md">한국어</a>
+</p>
+
 **Recorbit** is an automated streamer recording manager with a Backend-Driven UI architecture. Designed for robustness and minimal manual intervention, it automatically detects live broadcasts across multiple platforms and records them using Streamlink.
 
 ## 🚀 Key Features
